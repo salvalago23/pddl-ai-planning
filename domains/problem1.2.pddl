@@ -1,0 +1,77 @@
+(define (problem task1_2)
+(:domain ejercicio1)
+
+(:objects
+    wp00 wp01 wp02 wp03
+    wp10 wp11 wp12 wp13
+    wp20 wp21 wp22 wp23
+    wp30 wp31 wp32 wp33 - waypoint
+    robot1 - robot
+)
+
+(:init
+    (robot_en robot1 wp00)
+
+    ; Son unidos en los dos sentidos
+    (es_unido wp00 wp01)
+    (es_unido wp10 wp11)
+    (es_unido wp20 wp21)
+    (es_unido wp30 wp31)
+    (es_unido wp01 wp02)
+    (es_unido wp11 wp12)
+    (es_unido wp21 wp22)
+    (es_unido wp31 wp32)
+    (es_unido wp02 wp03)
+    (es_unido wp12 wp13)
+    (es_unido wp22 wp23)
+    (es_unido wp32 wp33)
+
+    
+    (es_unido wp00 wp10)
+    (es_unido wp10 wp20)
+    (es_unido wp20 wp30)
+    (es_unido wp01 wp11)
+    (es_unido wp11 wp21)
+    (es_unido wp21 wp31)
+    (es_unido wp02 wp12)
+    (es_unido wp12 wp22)
+    (es_unido wp22 wp32)
+    (es_unido wp03 wp13)
+    (es_unido wp13 wp23)
+    (es_unido wp23 wp33)
+
+    (es_unido wp10 wp00)
+    (es_unido wp20 wp10)
+    (es_unido wp30 wp20)
+    (es_unido wp11 wp01)
+    (es_unido wp21 wp11)
+    (es_unido wp31 wp21)
+    (es_unido wp12 wp02)
+    (es_unido wp22 wp12)
+    (es_unido wp32 wp22)
+    (es_unido wp13 wp03)
+    (es_unido wp23 wp13)
+    (es_unido wp33 wp23)
+
+    (es_unido wp01 wp00)
+    (es_unido wp11 wp10)
+    (es_unido wp21 wp20)
+    (es_unido wp31 wp30)
+    (es_unido wp02 wp01)
+    (es_unido wp12 wp11)
+    (es_unido wp22 wp21)
+    (es_unido wp32 wp31)
+    (es_unido wp03 wp02)
+    (es_unido wp13 wp12)
+    (es_unido wp23 wp22)
+    (es_unido wp33 wp32)
+)
+
+(:goal (and
+    (robot_en robot1 wp32)
+))
+
+;; Define la metrica a optimizar aqui
+;; (:metric maximize (...))
+
+)
